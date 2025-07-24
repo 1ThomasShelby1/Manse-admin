@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 export const newsApi = createApi({
   reducerPath: 'newsApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://shubh-prabhat-news-backend.onrender.com',
+    baseUrl: 'https://api.shubhprabhat.co.in',
   }),
   endpoints: (builder) => ({
     // Existing endpoints:
