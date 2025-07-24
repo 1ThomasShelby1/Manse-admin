@@ -114,17 +114,23 @@ const AddNews = () => {
       toast.error("Failed to submit news.");
     }
   };
+  const urlToFile = async (url, filename) => {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    return new File([blob], filename, { type: blob.type });
+  };
+  
   const handleBellClick = async (newsItem) => {
     try {
       const notificationData = new FormData();
       notificationData.append("title", newsItem.MainHeadline);
       notificationData.append("body", newsItem.Subheadline || "Click to read more");
-
-      // Optional: only send image if it's valid (not video)
+  
       if (newsItem.image && !newsItem.image.match(/\.(mp4|webm|ogg)$/i)) {
-        notificationData.append("image", newsItem.image);
+        const imageFile = await urlToFile(newsItem.image, "news.jpg");
+        notificationData.append("image", imageFile);
       }
-
+  
       await sendNotification(notificationData).unwrap();
       toast.success("🔔 Notification sent!");
     } catch (err) {
@@ -132,6 +138,7 @@ const AddNews = () => {
       toast.error("Failed to send notification");
     }
   };
+  
 
   const handleDelete = async (newsId) => {
     const confirm = window.confirm("Are you sure you want to delete this news?");
