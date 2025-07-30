@@ -11,12 +11,14 @@ import { useNavigate } from "react-router-dom";
 import ModalReadMore from "../components/ModalReadMore";
 import AddBlogsForm from "../components/AddNewsForm";
 import toast from "react-hot-toast";
+import { useSendNotificationMutation } from "../redux/AuthApi"; // or wherever it’s defined
 import {
   useGetAllApprovedBlogsQuery,
   useAddBlogByAdminMutation,
   useUpdateBlogByAdminMutation,
   useDeleteBlogByAdminMutation,
 } from "../redux/BlogApi";
+import { IoMdNotificationsOutline } from "react-icons/io";
 
 const AddBlogs = () => {
   const navigate = useNavigate();
@@ -34,6 +36,7 @@ const AddBlogs = () => {
   const [addBlog] = useAddBlogByAdminMutation();
   const [updateBlog] = useUpdateBlogByAdminMutation();
   const [deleteBlog] = useDeleteBlogByAdminMutation();
+  const [sendNotification] = useSendNotificationMutation();
 
   // Safely extract blogs array from the API response
   useEffect(() => {
@@ -84,6 +87,35 @@ const AddBlogs = () => {
       toast.error("Failed operation");
     }
   };
+
+  const urlToFile = async (url, filename) => {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    return new File([blob], filename, { type: blob.type });
+  };
+
+  const handleBellClick = async (newsItem) => {
+    try {
+      const notificationData = new FormData();
+      notificationData.append("title", newsItem.MainHeadline);
+      notificationData.append("body", newsItem.Subheadline || "Click to read more");
+
+      if (newsItem.image && !newsItem.image.match(/\.(mp4|webm|ogg)$/i)) {
+        const imageFile = await urlToFile(newsItem.image, "news.jpg");
+        notificationData.append("image", imageFile);
+      }
+      notificationData.append("newsId", newsItem._id);
+
+
+      await sendNotification(notificationData).unwrap();
+      toast.success("🔔 Notification sent!");
+    } catch (err) {
+      console.error("Notification Error:", err);
+      toast.error("Failed to send notification");
+    }
+  };
+
+
 
   const handleDelete = async (n) => {
     if (!window.confirm("Delete this blog?")) return;
@@ -168,15 +200,17 @@ const AddBlogs = () => {
                 >
                   Read More
                 </button>
-                <div className="flex space-x-2">
+                <div className="flex space-x-2 items-center">
                   <button onClick={() => openEditModal(n)}>
                     <CiEdit />
                   </button>
                   <button onClick={() => handleDelete(n)}>
                     <HiMiniTrash />
                   </button>
+
                 </div>
               </div>
+
 
               <div className="flex space-x-3 text-sm text-gray-600 items-center mt-2">
                 <span className="flex items-center">
@@ -199,6 +233,13 @@ const AddBlogs = () => {
                   )}
                   {n.savedBy?.length || 0}
                 </span>
+                <button
+                  onClick={() => handleBellClick(n)}
+                  title="Send Notification"
+                  className="text-[#0f1e36] hover:text-blue-700 text-lg"
+                >
+                  <IoMdNotificationsOutline />
+                </button>
               </div>
             </div>
           ))
