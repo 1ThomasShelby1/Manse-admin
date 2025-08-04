@@ -250,7 +250,6 @@ const Notification = () => {
   return (
     <div className="font-tiro max-w-2xl mx-auto mt-10 bg-white shadow-md rounded-md p-2">
       <h2 className="text-2xl font-semibold mb-4 text-[#0f1e36]">Send Manual Notification</h2>
-
       <form onSubmit={handleSubmit} className="space-y-2">
         <div>
           <label className="block mb-1 font-medium text-gray-700">Title</label>
@@ -263,7 +262,6 @@ const Notification = () => {
             required
           />
         </div>
-
         <div>
           <label className="block mb-1 font-medium text-gray-700">Body</label>
           <textarea
@@ -285,7 +283,6 @@ const Notification = () => {
             className="w-full"
           />
         </div>
-
         <button
           type="submit"
           disabled={isLoading}

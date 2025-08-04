@@ -132,8 +132,6 @@ const AddNews = () => {
         notificationData.append("image", imageFile);
       }
       notificationData.append("newsId", newsItem._id);
-
-
       await sendNotification(notificationData).unwrap();
       toast.success("🔔 Notification sent!");
     } catch (err) {
@@ -141,7 +139,6 @@ const AddNews = () => {
       toast.error("Failed to send notification");
     }
   };
-
 
   const handleDelete = async (newsId) => {
     const confirm = window.confirm("Are you sure you want to delete this news?");

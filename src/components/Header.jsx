@@ -5,7 +5,6 @@ const Header = ({ toggleSidebar }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Map route paths to headlines
   const pathToTitle = {
     "/": "Dashboard",
     "/manageusers": "Manage Users",
@@ -24,8 +23,24 @@ const Header = ({ toggleSidebar }) => {
   const currentPath = location.pathname;
   const headline = pathToTitle[currentPath] || "Category";
 
+  const clearAllCookies = () => {
+    const cookies = document.cookie.split("; ");
+    for (const cookie of cookies) {
+      const eqPos = cookie.indexOf("=");
+      const name = eqPos > -1 ? cookie.substring(0, eqPos) : cookie;
+      document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+    }
+  };
+
   const handleLogout = () => {
-    // Later: clear token/localStorage/etc
+    // Clear cookies
+    clearAllCookies();
+
+    // Optional: also clear localStorage/sessionStorage
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Redirect to signup/login
     navigate("/signup");
   };
 

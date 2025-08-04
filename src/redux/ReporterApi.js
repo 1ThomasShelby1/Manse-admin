@@ -9,13 +9,13 @@ export const reporterEndpoints = (builder) => ({
       method: 'PATCH',
       body: {
         status: data.status,
-        approvedFor: data.approvedFor, // ✅ must match backend expectation
+        approvedFor: data.approvedFor, 
       },
     }),
   }),
   deleteReports: builder.mutation({
     query: (id) => ({
-      url: `/reporter/auth/delete/${id}`,
+      url: `/reporter/delete/${id}`,
       method: "DELETE",
     }),
   }),

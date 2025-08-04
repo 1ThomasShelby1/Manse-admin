@@ -99,8 +99,6 @@ const Reporters = () => {
     }
   };
 
-
-
   const getStatusText = (status) => {
     if (status === "approved") return "Approved";
     if (status === "rejected") return "Rejected";
@@ -110,7 +108,7 @@ const Reporters = () => {
   const renderAccessMenu = (userId) => (
     <div
       className="absolute bg-white shadow border rounded mt-1 z-20 px-3 py-2 text-sm"
-      onClick={(e) => e.stopPropagation()} // Prevent closing on click inside
+      onClick={(e) => e.stopPropagation()} 
     >
       {["Both", "Blogs", "News"].map((type) => (
         <label key={type} className="flex items-center gap-2 py-1 cursor-pointer">
@@ -122,7 +120,7 @@ const Reporters = () => {
             onChange={() => {
               setAccessMap((prev) => ({ ...prev, [userId]: type }));
               toast.success(`${type} access selected`);
-              setSelectedAccessUserId(null); // ✅ CLOSE DROPDOWN after selection
+              setSelectedAccessUserId(null);
             }}
           />
           <span>{type}</span>
