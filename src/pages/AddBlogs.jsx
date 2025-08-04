@@ -257,9 +257,10 @@ const AddBlogs = () => {
             </button>
             <AddBlogsForm
               mode={modalMode}
-              defaultValues={modalMode === "edit" ? editingBlog : null}
+              defaultValues={modalMode === "edit" && editingBlog ? editingBlog : {}}
               onSubmit={handleModalSubmit}
             />
+
           </div>
         </div>
       )}
