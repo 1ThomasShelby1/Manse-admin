@@ -71,7 +71,6 @@ const AddNews = () => {
       for (let [key, value] of formData.entries()) {
         console.log(`${key}:`, value);
       }
-
       if (
         !formData.get("MainHeadline") ||
         !formData.get("Subheadline") ||
@@ -83,11 +82,9 @@ const AddNews = () => {
         toast.error("सर्व फील्ड आवश्यक आहेत (including image, services, subcategories)");
         return;
       }
-
       if (modalMode === "add") {
         const addedNews = await addNews(formData).unwrap();
         toast.success("News added successfully");
-
         // ✅ Send notification
         const notificationData = new FormData();
         notificationData.append("title", formData.get("MainHeadline"));
@@ -95,7 +92,11 @@ const AddNews = () => {
         if (formData.get("image")) {
           notificationData.append("image", formData.get("image"));
         }
-
+        // ✅ Correct way to get the new _id from inserted[0]
+        const insertedNewsId = addedNews?.inserted?.[0]?._id;
+        if (insertedNewsId) {
+          notificationData.append("newsId", insertedNewsId);
+        }
         try {
           await sendNotification(notificationData).unwrap();
           toast.success("🔔 Notification sent!");
@@ -107,7 +108,6 @@ const AddNews = () => {
         await updateNews({ id: editingNews._id, formData }).unwrap();
         toast.success("News updated successfully");
       }
-
       setShowModal(false);
       refetch();
     } catch (err) {
@@ -115,6 +115,7 @@ const AddNews = () => {
       toast.error("Failed to submit news.");
     }
   };
+
   const urlToFile = async (url, filename) => {
     const res = await fetch(url);
     const blob = await res.blob();
@@ -132,6 +133,7 @@ const AddNews = () => {
         notificationData.append("image", imageFile);
       }
       notificationData.append("newsId", newsItem._id);
+
       await sendNotification(notificationData).unwrap();
       toast.success("🔔 Notification sent!");
     } catch (err) {
@@ -139,6 +141,7 @@ const AddNews = () => {
       toast.error("Failed to send notification");
     }
   };
+
 
   const handleDelete = async (newsId) => {
     const confirm = window.confirm("Are you sure you want to delete this news?");

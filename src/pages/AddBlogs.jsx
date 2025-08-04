@@ -45,6 +45,7 @@ const imageHandler = () => {
   };
 };
 
+
 const quillModules = {
   toolbar: {
     container: [
@@ -120,53 +121,56 @@ const AddBlogs = () => {
     setImageFile(null);
     setShowModal(true);
   };
-
-  const handleModalSubmit = async (e) => {
-  e.preventDefault();
-  if (
-    !mainHeadline ||
-    !subHeadline ||
-    !description ||
-    (modalMode === "add" && !imageFile)
-  ) {
-    toast.error("Please fill all fields and upload image");
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append("MainHeadline", mainHeadline);
-  formData.append("Subheadline", subHeadline);
-  formData.append("Description", description);
-  if (imageFile) formData.append("image", imageFile);
-
-  try {
-    if (modalMode === "add") {
-      const newBlog = await addBlog(formData).unwrap();
-      toast.success("Blog added successfully");
-      console.log("📝 Blog added:", newBlog.data);
-
-      // 🔔 Send notification after blog creation
-      await handleBellClick(newBlog.data); // ⬅️ using your existing notification trigger
-
-    } else {
-      await updateBlog({ id: editingBlog._id, formData }).unwrap();
-      toast.success("Blog updated successfully");
-    }
-
-    refetch();
-    setShowModal(false);
-  } catch (err) {
-    console.error(err);
-    toast.error("Failed operation");
-  }
-};
-
   const urlToFile = async (url, filename) => {
     const res = await fetch(url);
     const blob = await res.blob();
     return new File([blob], filename, { type: blob.type });
   };
 
+  const handleModalSubmit = async (e) => {
+    e.preventDefault();
+
+    if (
+      !mainHeadline ||
+      !subHeadline ||
+      !description ||
+      (modalMode === "add" && !imageFile)
+    ) {
+      toast.error("Please fill all fields and upload image");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("MainHeadline", mainHeadline);
+    formData.append("Subheadline", subHeadline);
+    formData.append("Description", description);
+    if (imageFile) formData.append("image", imageFile);
+
+    try {
+      if (modalMode === "add") {
+        const response = await addBlog(formData).unwrap();
+
+        if (response?.data?._id) {
+          toast.success("Blog added successfully");
+
+          // 🔔 Send notification with blog _id
+          await handleBellClick(response.data); // response.data contains _id, MainHeadline, Subheadline, image
+        } else {
+          toast.error("Invalid response from server");
+          return;
+        }
+      } else {
+        await updateBlog({ id: editingBlog._id, formData }).unwrap();
+        toast.success("Blog updated successfully");
+      }
+
+      refetch();
+      setShowModal(false);
+    } catch (err) {
+      console.error("Submit Error:", err);
+      toast.error("Failed operation");
+    }
+  };
 
   const handleBellClick = async (newsItem) => {
     try {
@@ -188,8 +192,6 @@ const AddBlogs = () => {
       toast.error("Failed to send notification");
     }
   };
-
-
 
 
   const handleDelete = async (n) => {
