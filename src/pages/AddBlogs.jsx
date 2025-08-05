@@ -92,7 +92,7 @@ const AddBlogs = () => {
 
   useEffect(() => {
     if (data?.success && Array.isArray(data.data)) {
-      setBlogs(data.data);
+      setBlogs([...data.data].reverse());
     } else {
       setBlogs([]);
     }
