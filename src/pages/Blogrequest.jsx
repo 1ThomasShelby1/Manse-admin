@@ -41,7 +41,7 @@ const BlogRequest = () => {
   };
 
   return (
-    <div className="p-4 font-tiro min-h-screen bg-[#F5F6FA]">
+    <div className="p-4 font-tiro max-h-[450px] bg-[#F5F6FA]">
       <div className="bg-white border rounded-lg overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="p-6 text-center text-gray-600">Loading pending blogs...</div>
@@ -52,7 +52,7 @@ const BlogRequest = () => {
         ) : (
           <>
             {/* Desktop Table */}
-            <div className="overflow-x-auto max-h-[500px] hidden md:block scrollbar-thin scrollbar-thumb-gray-400">
+            <div className="overflow-x-auto max-h-[400px] hidden md:block scrollbar-thin scrollbar-thumb-gray-400">
               <table className="w-full text-sm text-left">
                 <thead className="bg-[#12294A] text-white sticky top-0 z-10">
                   <tr>
