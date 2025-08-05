@@ -41,7 +41,7 @@ const BlogRequest = () => {
   };
 
   return (
-    <div className="p-4 font-tiro max-h-[450px] bg-[#F5F6FA]">
+    <div className="p-4 font-tiro h-[calc(100vh-230px)] bg-[#F5F6FA]">
       <div className="bg-white border rounded-lg overflow-hidden shadow-sm">
         {isLoading ? (
           <div className="p-6 text-center text-gray-600">Loading pending blogs...</div>
@@ -108,7 +108,7 @@ const BlogRequest = () => {
             </div>
 
             {/* Mobile Cards */}
-            <div className="block md:hidden space-y-4 p-3 max-h-[500px] overflow-y-auto">
+            <div className="block md:hidden space-y-4 p-3 max-h-full overflow-y-auto">
               {pendingBlogs.map((blog) => (
                 <div
                   key={blog._id}
