@@ -69,8 +69,8 @@ const BlogRequest = () => {
                       key={blog._id}
                       className={`${idx % 2 === 0 ? "bg-white" : "bg-gray-50"} hover:bg-gray-100 transition`}
                     >
-                      <td className="p-3">{blog.reporterId?.ReporterName || "Unknown"}</td>
-                      <td className="p-3">{blog.reporterId?.contactNo || "N/A"}</td>
+                      <td className="p-3">{blog.reporterId?.ReporterName || "Uploaded by admin"}</td>
+                      <td className="p-3">{blog.reporterId?.contactNo || "9850516724"}</td>
                       <td className="p-3">{new Date(blog.createdAt).toLocaleDateString()}</td>
                       <td
                         className="p-3 text-blue-600 hover:underline cursor-pointer"
@@ -115,7 +115,7 @@ const BlogRequest = () => {
                   className="bg-white border rounded shadow-sm p-3 space-y-2"
                 >
                   <div className="text-sm">
-                    <strong>Reporter:</strong> {blog.reporterId?.ReporterName || "Unknown"}
+                    <strong>Reporter:</strong> {blog.reporterId?.ReporterName || "Uploaded by admin"}
                   </div>
                   <div className="text-sm">
                     <strong>Contact:</strong> {blog.reporterId?.contactNo || "N/A"}
