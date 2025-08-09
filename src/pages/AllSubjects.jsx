@@ -191,7 +191,7 @@ const AllSubjects = () => {
                   disabled={isLoading}
                   className="bg-[#12294A] text-white px-4 py-2 rounded-md hover:bg-blue-800 transition duration-200"
                 >
-                  {isLoading ? "Saving..." : editMode ? "Update Subject" : "+ Add Subject"}
+                  {isLoading ? "Saving..." : editMode ? "Update Subject" : "+ Add Subjects"}
                 </button>
               </div>
             </form>
