@@ -183,11 +183,11 @@ const Dashboard = () => {
             <thead className="bg-[#0f1e36] text-white sticky top-0 z-10">
               <tr>
                 <th className="text-left p-3 w-[20%]">Name</th>
-                <th className="text-left p-3 w-[20%]">Email</th>
+                {/* <th className="text-left p-3 w-[20%]">Email</th> */}
                 <th className="text-left p-3 w-[15%]">Contact No</th>
                 <th className="text-left p-3 w-[15%]">Registered On</th>
                 <th className="text-left p-3 w-[20%]">Address</th>
-                <th className="text-center p-3 w-[10%]">Action</th>
+                <th className="text-left p-3 w-[10%]">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -206,7 +206,7 @@ const Dashboard = () => {
                     }`}
                   >
                     <td className="p-3 truncate">{u.Name || "N/A"}</td>
-                    <td className="p-3 truncate">{u.email || "N/A"}</td>
+                    {/* <td className="p-3 truncate">{u.email || "N/A"}</td> */}
                     <td className="p-3">{u.contactNo || "N/A"}</td>
                     <td className="p-3">
                       {u.createdAt
@@ -251,7 +251,7 @@ const Dashboard = () => {
                   <span className="font-semibold">Name:</span> {u.Name || "N/A"}
                 </p>
                 <p>
-                  <span className="font-semibold">Email:</span> {u.email || "N/A"}
+                  {/* <span className="font-semibold">Email:</span> {u.email || "N/A"} */}
                 </p>
                 <p>
                   <span className="font-semibold">Contact:</span> {u.contactNo || "N/A"}

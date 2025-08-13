@@ -14,15 +14,15 @@ import {
 const ManagerUser = () => {
   const { data, isLoading, refetch, isError } = useGetAllUsersQuery();
   const [deleteUserById] = useDeleteUserByIdMutation();
-  const [searchTerm, setSearchTerm]       = useState("");
-  const [modalContent, setModalContent]   = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [modalContent, setModalContent] = useState(null);
 
   const users = Array.isArray(data?.users)
     ? data.users
     : Array.isArray(data)
-    ? data
-    : [];
-  
+      ? data
+      : [];
+
   const filteredUsers = users.filter(u =>
     u?.Name?.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -44,10 +44,10 @@ const ManagerUser = () => {
     doc.setFontSize(16);
     doc.text("User List", 40, 40);
 
-    const headers = ["Name", "Email", "Contact", "Registered", "Address"];
+    const headers = ["Name", "Contact", "Registered", "Address"];
     const rows = filteredUsers.map(u => [
       u.Name || "",
-      u.email || "",
+      // u.email || "",
       u.contactNo || "",
       u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "",
       u.address || ""
@@ -71,7 +71,7 @@ const ManagerUser = () => {
       {modalContent && (
         <>
           <div className="fixed inset-0 bg-black bg-opacity-40 z-40"
-               onClick={() => setModalContent(null)} />
+            onClick={() => setModalContent(null)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-lg shadow-lg p-6 max-w-md w-full">
               <p className="text-sm break-words">{modalContent}</p>
@@ -111,7 +111,7 @@ const ManagerUser = () => {
               <thead className="bg-[#0f1e36] text-white sticky top-0 z-10">
                 <tr>
                   <th className="text-left px-4 py-3 w-[15%]">Name</th>
-                  <th className="text-left px-4 py-3 w-[20%]">Email</th>
+                  {/* <th className="text-left px-4 py-3 w-[20%]">Email</th> */}
                   <th className="text-left px-4 py-3 w-[15%]">Contact</th>
                   <th className="text-left px-4 py-3 w-[15%]">Registered</th>
                   <th className="text-left px-4 py-3 w-[25%]">Address</th>
@@ -122,21 +122,21 @@ const ManagerUser = () => {
                 {isLoading ? (
                   <tr>
                     <td colSpan="6"
-                        className="text-center px-4 py-6 text-gray-500">
+                      className="text-center px-4 py-6 text-gray-500">
                       Loading users...
                     </td>
                   </tr>
                 ) : isError ? (
                   <tr>
                     <td colSpan="6"
-                        className="text-center px-4 py-6 text-red-500">
+                      className="text-center px-4 py-6 text-red-500">
                       Failed to fetch users
                     </td>
                   </tr>
                 ) : filteredUsers.length === 0 ? (
                   <tr>
                     <td colSpan="6"
-                        className="text-center px-4 py-6 text-gray-500">
+                      className="text-center px-4 py-6 text-gray-500">
                       No users found
                     </td>
                   </tr>
@@ -149,13 +149,13 @@ const ManagerUser = () => {
                       <td className="px-4 py-3 truncate">
                         {user?.Name || "N/A"}
                       </td>
-                      <td
+                      {/* <td
                         className="px-4 py-3 truncate cursor-pointer text-blue-600"
                         title={user?.email}
                         onClick={() => setModalContent(user?.email)}
                       >
                         {(user?.email || "N/A").split(" ")[0]}…
-                      </td>
+                      </td> */}
                       <td className="px-4 py-3">
                         {user?.contactNo || "N/A"}
                       </td>
@@ -198,20 +198,19 @@ const ManagerUser = () => {
             filteredUsers.map((user, index) => (
               <div
                 key={user._id || index}
-                className={`border rounded-md p-3 mb-3 text-sm ${
-                  index % 2 === 0 ? "bg-white" : "bg-gray-100"
-                }`}
+                className={`border rounded-md p-3 mb-3 text-sm ${index % 2 === 0 ? "bg-white" : "bg-gray-100"
+                  }`}
               >
                 <p>
                   <span className="font-semibold">Name:</span> {user?.Name || "N/A"}
                 </p>
-                <p
+                {/* <p
                   className="text-blue-600 cursor-pointer truncate"
                   onClick={() => setModalContent(user?.email)}
                 >
                   <span className="font-semibold">Email:</span>{" "}
                   {(user?.email || "N/A").split(" ")[0]}…
-                </p>
+                </p> */}
                 <p>
                   <span className="font-semibold">Contact:</span>{" "}
                   {user?.contactNo || "N/A"}
