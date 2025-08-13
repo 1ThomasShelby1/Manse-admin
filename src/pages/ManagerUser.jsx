@@ -44,13 +44,13 @@ const ManagerUser = () => {
     doc.setFontSize(16);
     doc.text("User List", 40, 40);
 
-    const headers = ["Name", "Contact", "Registered", "Address"];
+    const headers = ["Name", "Contact", "Registered",];
     const rows = filteredUsers.map(u => [
       u.Name || "",
       // u.email || "",
       u.contactNo || "",
       u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "",
-      u.address || ""
+      // u.address || ""
     ]);
 
     autoTable(doc, {
@@ -114,7 +114,7 @@ const ManagerUser = () => {
                   {/* <th className="text-left px-4 py-3 w-[20%]">Email</th> */}
                   <th className="text-left px-4 py-3 w-[15%]">Contact</th>
                   <th className="text-left px-4 py-3 w-[15%]">Registered</th>
-                  <th className="text-left px-4 py-3 w-[25%]">Address</th>
+                  {/* <th className="text-left px-4 py-3 w-[25%]">Address</th> */}
                   <th className="text-left px-4 py-3 w-[10%]">Action</th>
                 </tr>
               </thead>
@@ -164,13 +164,13 @@ const ManagerUser = () => {
                           ? new Date(user.createdAt).toLocaleDateString()
                           : "N/A"}
                       </td>
-                      <td
+                      {/* <td
                         className="px-4 py-3 truncate cursor-pointer text-blue-600"
                         title={user?.address}
                         onClick={() => setModalContent(user?.address)}
                       >
                         {(user?.address || "N/A").split(" ")[0]}…
-                      </td>
+                      </td> */}
                       <td className="px-4 py-3">
                         <FaTrash
                           className="text-[#E60023] cursor-pointer hover:text-red-800"
@@ -221,13 +221,13 @@ const ManagerUser = () => {
                     ? new Date(user.createdAt).toLocaleDateString()
                     : "N/A"}
                 </p>
-                <p
+                {/* <p
                   className="text-blue-600 cursor-pointer truncate"
                   onClick={() => setModalContent(user?.address)}
                 >
                   <span className="font-semibold">Address:</span>{" "}
                   {(user?.address || "N/A").split(" ")[0]}…
-                </p>
+                </p> */}
                 <div className="text-right mt-2">
                   <FaTrash
                     className="text-[#E60023] cursor-pointer hover:text-red-800"

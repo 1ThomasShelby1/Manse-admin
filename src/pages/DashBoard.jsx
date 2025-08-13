@@ -87,13 +87,13 @@ const Dashboard = () => {
     doc.setFontSize(14);
     doc.text("Users List", 40, 40);
 
-    const headers = ["Name", "Email", "Contact", "Registered", "Address"];
+    const headers = ["Name", "Contact", "Registered",];
     const body = filteredUsers.map((u) => [
       u.Name || "",
-      u.email || "",
+      // u.email || "",
       u.contactNo || "",
       u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "",
-      u.address || "",
+      // u.address || "",
     ]);
 
     autoTable(doc, {
@@ -186,7 +186,7 @@ const Dashboard = () => {
                 {/* <th className="text-left p-3 w-[20%]">Email</th> */}
                 <th className="text-left p-3 w-[15%]">Contact No</th>
                 <th className="text-left p-3 w-[15%]">Registered On</th>
-                <th className="text-left p-3 w-[20%]">Address</th>
+                {/* <th className="text-left p-3 w-[20%]">Address</th> */}
                 <th className="text-left p-3 w-[10%]">Action</th>
               </tr>
             </thead>
@@ -213,7 +213,7 @@ const Dashboard = () => {
                         ? new Date(u.createdAt).toLocaleDateString()
                         : "N/A"}
                     </td>
-                    <td className="p-3 truncate">{u.address || "N/A"}</td>
+                    {/* <td className="p-3 truncate">{u.address || "N/A"}</td> */}
                     <td className="p-3 text-center">
                       <FaTrash
                         className="text-[#E60023] cursor-pointer hover:text-red-600"
@@ -250,9 +250,9 @@ const Dashboard = () => {
                 <p>
                   <span className="font-semibold">Name:</span> {u.Name || "N/A"}
                 </p>
-                <p>
-                  {/* <span className="font-semibold">Email:</span> {u.email || "N/A"} */}
-                </p>
+                {/* <p>
+                  <span className="font-semibold">Email:</span> {u.email || "N/A"}
+                </p> */}
                 <p>
                   <span className="font-semibold">Contact:</span> {u.contactNo || "N/A"}
                 </p>
@@ -262,9 +262,9 @@ const Dashboard = () => {
                     ? new Date(u.createdAt).toLocaleDateString()
                     : "N/A"}
                 </p>
-                <p>
+                {/* <p>
                   <span className="font-semibold">Address:</span> {u.address || "N/A"}
-                </p>
+                </p> */}
                 <div className="text-right mt-2">
                   <FaTrash
                     className="text-[#E60023] cursor-pointer hover:text-red-600"
