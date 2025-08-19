@@ -41,7 +41,7 @@ const AddNews = () => {
   const [addNews] = useAddNewsMutation();
   const [deleteSubCategory] = useDeleteSubCategoryMutation();
   const [updateNews] = useUpdateHeadlineMutation();
-  const [moveToLatestNews] = useUpdateNewsStatusMutation();
+  // const [moveToLatestNews] = useUpdateNewsStatusMutation();
   const [sendNotification] = useSendNotificationMutation();
 
   const flattenedNews =
