@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaTrash, FaDownload } from "react-icons/fa";
+// import { FaTrash, FaDownload } from "react-icons/fa";
 import toast from "react-hot-toast";
 
-import { jsPDF } from "jspdf";
-import { autoTable } from "jspdf-autotable";
+// import { jsPDF } from "jspdf";
+// import { autoTable } from "jspdf-autotable";
 
 import blog from "../Assets/blog.svg";
-import user from "../Assets/users.svg";
+// import user from "../Assets/users.svg";
 import reporter from "../Assets/reporter.svg";
 import category from "../Assets/category.svg";
 import news from "../Assets/news.svg";
@@ -15,7 +15,7 @@ import news from "../Assets/news.svg";
 import { useGetAllBlogsQuery } from "../redux/BlogApi";
 import {
   useDeleteUserByIdMutation,
-  useGetAllUsersQuery,
+  // useGetAllUsersQuery,
 } from "../redux/UserApi";
 import { useGetAllNewsRequestsQuery } from "../redux/NewsApi";
 import {
@@ -29,16 +29,16 @@ const Dashboard = () => {
   const { data: blogData, isLoading: blogLoading } = useGetAllBlogsQuery();
   const { data: categoryData } = useGetAllCategoryQuery();
   const { data: reporterData } = useGetAllReportersQuery();
-  const {
-    data: usersData,
-    isLoading: usersLoading,
-    refetch,
-  } = useGetAllUsersQuery();
+  // const {
+  //   data: usersData,
+  //   isLoading: usersLoading,
+  //   refetch,
+  // } = useGetAllUsersQuery();
   const { data: newsData, isLoading: newsLoading } = useGetAllNewsRequestsQuery();
   const [deleteUserById] = useDeleteUserByIdMutation();
 
   const [newsCount, setNewsCount] = useState(0);
-  const [searchTerm, setSearchTerm] = useState("");
+  // const [searchTerm, setSearchTerm] = useState("");
 
   const blogCount = Array.isArray(blogData?.data)
     ? blogData.data.length
@@ -50,15 +50,15 @@ const Dashboard = () => {
     ? reporterData.reporters.length
     : 0;
 
-  const users = Array.isArray(usersData?.users)
-    ? usersData.users
-    : Array.isArray(usersData)
-    ? usersData
-    : [];
+  // const users = Array.isArray(usersData?.users)
+  //   ? usersData.users
+  //   : Array.isArray(usersData)
+  //   ? usersData
+  //   : [];
 
-  const filteredUsers = users.filter((u) =>
-    u?.Name?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // const filteredUsers = users.filter((u) =>
+  //   u?.Name?.toLowerCase().includes(searchTerm.toLowerCase())
+  // );
 
   useEffect(() => {
     if (newsData?.subcategories) {
@@ -110,12 +110,12 @@ const Dashboard = () => {
   // };
 
   const summaryData = [
-    {
-      title: "Users",
-      count: usersLoading ? "..." : users.length,
-      img: user,
-      onClick: () => navigate("/manageusers"),
-    },
+    // {
+    //   title: "Users",
+    //   count: usersLoading ? "..." : users.length,
+    //   img: user,
+    //   onClick: () => navigate("/manageusers"),
+    // },
     {
       title: "Reporters",
       count: reporterCount,
