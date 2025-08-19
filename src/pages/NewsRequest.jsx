@@ -22,13 +22,13 @@ const NewsRequest = () => {
 
   const allProducts = Array.isArray(data?.subcategories)
     ? data.subcategories.flatMap((sub) =>
-        Array.isArray(sub.products)
-          ? sub.products.map((p) => ({
-              ...p,
-              subcategoryName: sub.name,
-            }))
-          : []
-      )
+      Array.isArray(sub.products)
+        ? sub.products.map((p) => ({
+          ...p,
+          subcategoryName: sub.name,
+        }))
+        : []
+    )
     : [];
 
   const filteredProducts = allProducts.filter((item) =>
@@ -50,7 +50,7 @@ const NewsRequest = () => {
       toast.success(`News ${status} successfully`);
       refetch();
     } catch (err) {
-      console.error(`Failed to ${status} news:`, err);
+      // console.error(`Failed to ${status} news:`, err);
       toast.error(`Failed to ${status} news`);
     }
   };
@@ -62,7 +62,7 @@ const NewsRequest = () => {
       setIsModalOpen(false);
       refetch();
     } catch (err) {
-      console.error(err);
+      // console.error(err);
       toast.error('Failed to update news');
     }
   };

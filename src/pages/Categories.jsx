@@ -48,7 +48,7 @@ const Categories = () => {
       toast.success('🗑️ News deleted');
       window.location.reload();
     } catch (err) {
-      console.error('Delete failed:', err);
+      // console.error('Delete failed:', err);
       toast.error('❌ Failed to delete');
     }
   };
@@ -87,11 +87,10 @@ const Categories = () => {
                 <div
                   key={subject._id}
                   onClick={() => setSelectedSubjectId(subject._id)}
-                  className={`p-3 cursor-pointer font-normal transition ${
-                    selectedSubjectId === subject._id
+                  className={`p-3 cursor-pointer font-normal transition ${selectedSubjectId === subject._id
                       ? 'bg-[#E60023]'
                       : 'hover:bg-[#0d2b5a]'
-                  }`}
+                    }`}
                 >
                   {subject.name}
                 </div>

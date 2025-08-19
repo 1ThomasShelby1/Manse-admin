@@ -29,8 +29,6 @@ const getLastYouTubeEmbedUrl = (html) => {
   return lastMatch ? `https://www.youtube.com/embed/${lastMatch}` : null;
 };
 
-
-
 const ModalReadMore = ({ news, onClose, editable = false, onSave }) => {
   const [formData, setFormData] = useState({
     MainHeadline: news?.MainHeadline || "",
@@ -40,7 +38,6 @@ const ModalReadMore = ({ news, onClose, editable = false, onSave }) => {
   });
 
   const [plainTextDescription, setPlainTextDescription] = useState("");
-
   useEffect(() => {
     setFormData({
       MainHeadline: news?.MainHeadline || "",
@@ -71,7 +68,6 @@ const ModalReadMore = ({ news, onClose, editable = false, onSave }) => {
 
   const embedUrl = getLastYouTubeEmbedUrl(formData.Description);
 
-  
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center font-tiro">
@@ -144,60 +140,60 @@ const ModalReadMore = ({ news, onClose, editable = false, onSave }) => {
             </>
           ) : (
             news?.image &&
-              (isVideo(news.image) ? (
-                <video
-                  src={news.image}
-                  controls
-                  className="rounded-lg w-full h-80 object-cover"
-                />
-              ) : (
-                <img
-                  src={news.image}
-                  alt={news.MainHeadline}
-                  className="rounded-lg w-full h-80 object-cover"
-                />
-              ))
+            (isVideo(news.image) ? (
+              <video
+                src={news.image}
+                controls
+                className="rounded-lg w-full h-80 object-cover"
+              />
+            ) : (
+              <img
+                src={news.image}
+                alt={news.MainHeadline}
+                className="rounded-lg w-full h-80 object-cover"
+              />
+            ))
           )}
 
           {/* Description */}
           {editable ? (
-  <div>
-    <label className="block mb-1 text-sm font-medium">Description</label>
-    <ReactQuill
-      theme="snow"
-      value={formData.Description}
-      onChange={handleQuillChange}
-      modules={quillModules}
-      className="bg-white"
-    />
-  </div>
-) : (
-  <div className="space-y-2">
-  <div
-  className="text-sm text-black"
-  dangerouslySetInnerHTML={{
-    __html: formData.Description.replace(
-      /https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)[a-zA-Z0-9_-]{11}(?:\?[^<\s]*)?/g,
-      ''
-    )
-  }}
-></div>
+            <div>
+              <label className="block mb-1 text-sm font-medium">Description</label>
+              <ReactQuill
+                theme="snow"
+                value={formData.Description}
+                onChange={handleQuillChange}
+                modules={quillModules}
+                className="bg-white"
+              />
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <div
+                className="text-sm text-black"
+                dangerouslySetInnerHTML={{
+                  __html: formData.Description.replace(
+                    /https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)[a-zA-Z0-9_-]{11}(?:\?[^<\s]*)?/g,
+                    ''
+                  )
+                }}
+              ></div>
 
-    {embedUrl && (
-      <div className="aspect-video w-full">
-        <iframe
-          width="100%"
-          height="100%"
-          src={embedUrl}
-          title="YouTube video"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        ></iframe>
-      </div>
-    )}
-  </div>
-)}
+              {embedUrl && (
+                <div className="aspect-video w-full">
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src={embedUrl}
+                    title="YouTube video"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Updated Date */}
           {!editable && news?.date && (

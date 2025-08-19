@@ -47,7 +47,7 @@
 //   useEffect(() => {
 //     if (error) {
 //       toast.error("Error loading latest news");
-//       console.error("Error loading latest news:", error);
+//       // console.error("Error loading latest news:", error);
 //     }
 //   }, [error]);
 
@@ -82,7 +82,7 @@
 //       refetch();
 //     } catch (err) {
 //       toast.error("❌ Failed to save news");
-//       console.error("Save failed:", err);
+//       // console.error("Save failed:", err);
 //     }
 //   };
 
@@ -94,7 +94,7 @@
 //       refetch();
 //     } catch (err) {
 //       toast.error("❌ Failed to delete news");
-//       console.error("Delete failed:", err);
+//       // console.error("Delete failed:", err);
 //     }
 //   };
 
@@ -121,7 +121,7 @@
 //       refetch();
 //     } catch (err) {
 //       toast.error("❌ Failed to move");
-//       console.error("Move failed:", err);
+//       // console.error("Move failed:", err);
 //     }
 //   };
 
@@ -131,9 +131,9 @@
 //   return (
 //     <div className="font-normal font-tiro px-2 ">
 //       <div className="flex flex-col sm:flex-row justify-end items-start sm:items-center gap-3 mb-4">
-       
+
 //         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 w-full sm:w-auto">
-       
+
 //           <button
 //             className="bg-[#12294A] text-white text-sm px-3 py-2 rounded w-full sm:w-auto"
 //             onClick={openAddModal}
@@ -182,7 +182,7 @@
 //                           navigate("/mainheadlines");
 //                         } catch (err) {
 //                           toast.error("❌ Failed to move to Headlines");
-//                           console.error("Move to Headlines failed:", err);
+//                           // console.error("Move to Headlines failed:", err);
 //                         }
 //                       }}
 //                     >
@@ -242,7 +242,7 @@ const Notification = () => {
       setBody("");
       setImage(null);
     } catch (err) {
-      console.error("Notification error:", err);
+      // console.error("Notification error:", err);
       toast.error("❌ Failed to send notification");
     }
   };

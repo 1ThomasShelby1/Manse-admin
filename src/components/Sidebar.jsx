@@ -15,7 +15,7 @@ import {
 
 const menuItems = [
   { label: "Dashboard", icon: <FaTachometerAlt />, href: "/" },
-  { label: "Manage Users", icon: <FaUsersCog />, href: "/manageusers" },
+  // { label: "Manage Users", icon: <FaUsersCog />, href: "/manageusers" },
   { label: "Reporters", icon: <FaUserEdit />, href: "/reporters" },
   // { label: "Main Headlines", icon: <FaHeading />, href: "/mainheadlines" },
   { label: "Add News", icon: <FaNewspaper />, href: "/addnews" },
@@ -40,7 +40,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           bg-[#0f1e36] text-[#FFFFFF9E] min-h-screen w-52 p-5 font-normal
         `}
       >
-        <h1 className="text-[#E60023] text-4xl font-normal px-2 py-2 ">शुभ प्रभात</h1>
+        <h1 className="text-[#E60023] text-4xl font-tiro px-2 py-4 ">शुभ प्रभात</h1>
         <ul className="space-y-2 mt-2">
           {menuItems.map((item, idx) => {
             const isActive = location.pathname === item.href;

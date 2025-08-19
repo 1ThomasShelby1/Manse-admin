@@ -54,7 +54,7 @@ const AllSubjects = () => {
       setIsModalOpen(false);
       refetch();
     } catch (error) {
-      console.error("Failed to submit subject:", error);
+      // console.error("Failed to submit subject:", error);
       toast.error("Failed to submit subject");
     }
   };
@@ -67,7 +67,7 @@ const AllSubjects = () => {
       toast.success("Subject deleted");
       refetch();
     } catch (error) {
-      console.error("Delete failed:", error);
+      // console.error("Delete failed:", error);
       toast.error("Failed to delete subject");
     }
   };

@@ -69,7 +69,7 @@ const AddNews = () => {
   const handleModalSubmit = async (formData) => {
     try {
       for (let [key, value] of formData.entries()) {
-        console.log(`${key}:`, value);
+        // console.log(`${key}:`, value);
       }
       if (
         !formData.get("MainHeadline") ||
@@ -101,7 +101,7 @@ const AddNews = () => {
           await sendNotification(notificationData).unwrap();
           toast.success("🔔 Notification sent!");
         } catch (notifyErr) {
-          console.error("Notification failed:", notifyErr);
+          // console.error("Notification failed:", notifyErr);
           toast.error("Notification failed to send.");
         }
       } else {
@@ -111,7 +111,7 @@ const AddNews = () => {
       setShowModal(false);
       refetch();
     } catch (err) {
-      console.error("❌ Submit Error:", err);
+      // console.error("❌ Submit Error:", err);
       toast.error("Failed to submit news.");
     }
   };
@@ -137,7 +137,7 @@ const AddNews = () => {
       await sendNotification(notificationData).unwrap();
       toast.success("🔔 Notification sent!");
     } catch (err) {
-      console.error("Notification Error:", err);
+      // console.error("Notification Error:", err);
       toast.error("Failed to send notification");
     }
   };
@@ -152,7 +152,7 @@ const AddNews = () => {
       toast.success("News deleted successfully");
       refetch();
     } catch (err) {
-      console.error("Delete failed:", err);
+      // console.error("Delete failed:", err);
       toast.error("Failed to delete news");
     }
   };
@@ -180,7 +180,7 @@ const AddNews = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 bg-[#D9D9D92E] p-4 max-h-[calc(100vh-200px)] overflow-y-scroll">
         {isLoading || isFetching ? (
-          <p className="col-span-full text-center text-blue-600">Loading...</p>
+          <p className="col-span-full text-center text-blue-600">Loading News...</p>
         ) : isError ? (
           <p className="col-span-full text-center text-[#E60023]">Failed to load news.</p>
         ) : [...flattenedNews]

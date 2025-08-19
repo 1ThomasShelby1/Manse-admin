@@ -167,7 +167,7 @@ const AddBlogs = () => {
       refetch();
       setShowModal(false);
     } catch (err) {
-      console.error("Submit Error:", err);
+      // console.error("Submit Error:", err);
       toast.error("Failed operation");
     }
   };
@@ -188,7 +188,7 @@ const AddBlogs = () => {
       await sendNotification(notificationData).unwrap();
       toast.success("🔔 Notification sent!");
     } catch (err) {
-      console.error("Notification Error:", err);
+      // console.error("Notification Error:", err);
       toast.error("Failed to send notification");
     }
   };
@@ -201,7 +201,7 @@ const AddBlogs = () => {
       toast.success("Blog deleted");
       refetch();
     } catch (err) {
-      console.error(err);
+      // console.error(err);
       toast.error("Failed to delete blog");
     }
   };

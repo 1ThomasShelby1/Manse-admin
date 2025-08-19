@@ -119,7 +119,7 @@ const AddNewsForm = ({
   } = useGetAllSubCategoryQuery();
 
   const subcategories = subCategoryData?.subcategories || [];
-  console.log("subcategories", subcategories);
+  // console.log("subcategories", subcategories);
 
   const [selectedCategoryIds, setSelectedCategoryIds] = useState(
     defaultValues.serviceId ? [defaultValues.serviceId] : []
@@ -147,7 +147,7 @@ const AddNewsForm = ({
       map[serviceId] = [...selectedSubCategoryIds];
     });
 
-    console.log("✅ Final built subcategoryMap:", map);
+    // console.log("✅ Final built subcategoryMap:", map);
     return map;
   };
 
@@ -185,9 +185,9 @@ const AddNewsForm = ({
     formData.append("image", mediaFile);
 
     // ✅ Debug: show what is being sent
-    console.log("🚀 Submitting FormData:");
+    // console.log("🚀 Submitting FormData:");
     for (let [key, value] of formData.entries()) {
-      console.log(`${key}:`, value);
+      // console.log(`${key}:`, value);
     }
 
     // ✅ Trigger submit to parent

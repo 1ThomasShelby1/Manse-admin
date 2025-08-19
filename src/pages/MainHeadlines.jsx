@@ -55,7 +55,7 @@
 //       setShowModal(false);
 //       refetch();
 //     } catch (err) {
-//       console.error(err);
+//       // console.error(err);
 //       toast.error('❌ Failed to save headline');
 //     }
 //   };
@@ -67,7 +67,7 @@
 //       toast.success('🗑️ Headline deleted successfully');
 //       refetch();
 //     } catch (err) {
-//       console.error(err);
+//       // console.error(err);
 //       toast.error('❌ Failed to delete headline');
 //     }
 //   };
@@ -142,7 +142,7 @@
 //                       toast.success('✅ Moved to Latest News');
 //                       refetch();
 //                     } catch (err) {
-//                       console.error('❌ Failed to move:', err);
+//                       // console.error('❌ Failed to move:', err);
 //                       toast.error('Failed to move to Latest News');
 //                     }
 //                   }}
@@ -173,7 +173,7 @@
 //                       toast.success('✅ Moved to Latest News');
 //                       refetch();
 //                     } catch (err) {
-//                       console.error('❌ Failed to move:', err);
+//                       // console.error('❌ Failed to move:', err);
 //                       toast.error('Failed to move to Latest News');
 //                     }
 //                   }}

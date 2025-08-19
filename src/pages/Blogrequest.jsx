@@ -24,7 +24,7 @@ const BlogRequest = () => {
       toast.success("✅ Blog approved successfully");
       refetch();
     } catch (err) {
-      console.error("Error approving blog:", err);
+      // console.error("Error approving blog:", err);
       toast.error("❌ Failed to approve blog");
     }
   };
@@ -35,7 +35,7 @@ const BlogRequest = () => {
       toast.success("❌ Blog rejected");
       refetch();
     } catch (err) {
-      console.error("Error rejecting blog:", err);
+      // console.error("Error rejecting blog:", err);
       toast.error("❌ Failed to reject blog");
     }
   };

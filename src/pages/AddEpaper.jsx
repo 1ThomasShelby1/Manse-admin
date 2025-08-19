@@ -44,7 +44,7 @@ const AddEpaper = () => {
       setShowModal(false);
       refetch();
     } catch (error) {
-      console.error(error);
+      // console.error(error);
       toast.error("Failed to add E-paper");
     }
   };
@@ -56,7 +56,7 @@ const AddEpaper = () => {
         toast.success("E-paper deleted!");
         refetch();
       } catch (error) {
-        console.error(error);
+        // console.error(error);
         toast.error("Delete failed");
       }
     }

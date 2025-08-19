@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useSendNotificationMutation } from "../redux/AuthApi"; 
+import { useSendNotificationMutation } from "../redux/AuthApi";
 import { toast } from "react-hot-toast";
 
 const SendNotification = () => {
@@ -31,7 +31,7 @@ const SendNotification = () => {
       setBody("");
       setImage(null);
     } catch (err) {
-      console.error(err);
+      // console.error(err);
       toast.error("Failed to send notification");
     }
   };

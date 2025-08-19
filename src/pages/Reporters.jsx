@@ -78,8 +78,8 @@ const Reporters = () => {
       }
 
       // ✅ Debug logs (remove in production)
-      console.log("Sending payload keys:", Object.keys(payload));
-      console.log("Sending payload full:", JSON.stringify(payload, null, 2));
+      // console.log("Sending payload keys:", Object.keys(payload));
+      // console.log("Sending payload full:", JSON.stringify(payload, null, 2));
 
       // API call
       await approveRejectReporter(payload).unwrap();
@@ -94,7 +94,7 @@ const Reporters = () => {
       setSelectedAccessUserId(null);
       refetch();
     } catch (error) {
-      console.error("Error during reporter update:", error);
+      // console.error("Error during reporter update:", error);
       toast.error("Failed to update reporter");
     }
   };
@@ -108,7 +108,7 @@ const Reporters = () => {
   const renderAccessMenu = (userId) => (
     <div
       className="absolute bg-white shadow border rounded mt-1 z-20 px-3 py-2 text-sm"
-      onClick={(e) => e.stopPropagation()} 
+      onClick={(e) => e.stopPropagation()}
     >
       {["Both", "Blogs", "News"].map((type) => (
         <label key={type} className="flex items-center gap-2 py-1 cursor-pointer">
@@ -128,8 +128,6 @@ const Reporters = () => {
       ))}
     </div>
   );
-
-
 
   return (
     <div className="p-3 md:p-6 bg-[#D9D9D980] font-tiro min-h-[420px] w-full">
