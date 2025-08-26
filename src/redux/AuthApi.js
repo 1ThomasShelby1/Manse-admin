@@ -9,7 +9,7 @@ import { notificationEndpoints } from './NotificationApi';
 export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://shubh-prabhat-news-backend.onrender.com',
+    baseUrl: 'https://api.shubhprabhat.co.in',
   }),
   tagTypes: ['Shop', 'Offer', 'Category', 'Headline'],
   endpoints: (builder) => ({
