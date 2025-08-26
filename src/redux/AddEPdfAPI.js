@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const epdfApi = createApi({
   reducerPath: 'epdfApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://shubh-prabhat-news-backend.onrender.com' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://shubh-prabhat-news-backend.onrender.com/admin/pdf' }),
   tagTypes: ['EPDF'],
   endpoints: (builder) => ({
     getAllEPdfs: builder.query({
