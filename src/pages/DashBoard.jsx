@@ -147,7 +147,7 @@ const Dashboard = () => {
       onClick: () => navigate("/addnews"),
     },
     {
-      title: "Blog",
+      title: "Pooja",
       count: blogLoading ? "..." : blogCount,
       img: blog,
       onClick: () => navigate("/addblogs"),
