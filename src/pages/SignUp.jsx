@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useSendOtpMutation, useVerifyOtpMutation } from '../redux/AuthApi';
-import a from '/news4.png';
+import a from '/MNS-flag-rajmudra.png';
 
 function SignUp({ mode = 'login' }) {
   const [contactNo, setContactNo] = useState('');
@@ -99,7 +99,7 @@ function SignUp({ mode = 'login' }) {
 
   return (
     <div className="flex h-screen font-tiro max-w-screen-xl mx-auto">
-      <div className="relative flex-1 bg-[#12294A] hidden lg:flex">
+      <div className="relative flex-1 bg-[#f47311] hidden lg:flex">
         <div className="absolute inset-0">
           <svg className="w-full h-full" xmlns={a} fill="none">
             <circle cx="2%" cy="82%" r="220" stroke="#FFFFFF40" strokeWidth="2" />
@@ -114,8 +114,8 @@ function SignUp({ mode = 'login' }) {
       </div>
 
       <div className="w-full max-w-md flex flex-col justify-center items-center bg-white px-6 sm:px-10 py-12 mx-auto">
-        <h1 className="text-4xl font-bold text-[#E60023] mb-6">शुभ प्रभात</h1>
-        <h2 className="text-2xl font-normal text-[#12294A] mb-12">LOGIN</h2>
+        <h1 className="text-4xl font-bold text-[#E60023] mb-6">महाराष्ट्र नवनिर्माण सेना</h1>
+        <h2 className="text-2xl font-normal text-[#f47311] mb-12">LOGIN</h2>
 
         <form onSubmit={step === 1 ? handleSendOtp : handleVerifyOtp} className="w-full space-y-6">
           <input
@@ -157,7 +157,7 @@ function SignUp({ mode = 'login' }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 bg-[#0F2248] text-white rounded-full flex items-center justify-center"
+            className="w-full h-12 bg-[#f47311] text-white rounded-full flex items-center justify-center"
           >
             {loading ? (
               <span className="loader ease-linear border-t-2 border-white rounded-full w-5 h-5 animate-spin" />

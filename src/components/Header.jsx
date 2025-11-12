@@ -6,18 +6,11 @@ const Header = ({ toggleSidebar }) => {
   const navigate = useNavigate();
 
   const pathToTitle = {
-    "/": "Dashboard",
-    "/manageusers": "Manage Users",
-    "/reporters": "Reporters",
-    "/addcategory": "Categories",
-    "/category/:id": "Category",
-    "/mainheadlines": "Main Headlines",
-    "/addnews": "All News",
-    "/addblogs": "Trending Blogs",
-    "/allsubjects": "All Subjects",
-    "/newsrequest": "News Requests",
-    "/latestnews": "Latest News",
-    "/addepaper": "Add E - Paper",
+    "/": "डॅशबोर्ड",
+    "/reporters": "अ‍ॅडमिन सेटिंग",
+    "/addcategory": "इव्हेंट जोडा",
+    "/addnews": "पदाधिकारी व्यवस्थापन",
+    "/addblogs": "तक्रार व्यवस्थापन",
   };
 
   const currentPath = location.pathname;
@@ -45,7 +38,7 @@ const Header = ({ toggleSidebar }) => {
   };
 
   return (
-    <div className="bg-[#0f1e36] h-12 flex items-center justify-between px-4 py-10 relative">
+    <div className="bg-orange-600 h-12 flex items-center justify-between px-4 py-10 relative">
       {/* Sidebar Toggle */}
       <div className="flex items-center">
         <button
@@ -63,7 +56,7 @@ const Header = ({ toggleSidebar }) => {
       {/* Logout Button */}
       <button
         onClick={handleLogout}
-        className="text-white bg-[#E60023] hover:bg-red-700 px-3 py-1 rounded text-sm font-medium"
+        className="text-white bg-blue-500 hover:bg-blue-700 px-3 py-1 rounded text-sm font-medium"
       >
         Logout
       </button>

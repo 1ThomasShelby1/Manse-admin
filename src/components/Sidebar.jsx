@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import logo from "../Assets/MNS-flag-rajmudra-logo.png";
 import {
   FaTachometerAlt,
   FaUsersCog,
@@ -14,17 +15,13 @@ import {
 } from "react-icons/fa";
 
 const menuItems = [
-  { label: "Dashboard", icon: <FaTachometerAlt />, href: "/" },
+  { label: "डॅशबोर्ड", icon: <FaTachometerAlt />, href: "/" },
   // { label: "Manage Users", icon: <FaUsersCog />, href: "/manageusers" },
-  { label: "Reporters", icon: <FaUserEdit />, href: "/reporters" },
+  { label: "अ‍ॅडमिन सेटिंग", icon: <FaUserEdit />, href: "/reporters" },
   // { label: "Main Headlines", icon: <FaHeading />, href: "/mainheadlines" },
-  { label: "Add News", icon: <FaNewspaper />, href: "/addnews" },
-  { label: "Add Blogs", icon: <FaBlog />, href: "/addblogs" },
-  { label: "Add Category", icon: <FaPlusSquare />, href: "/addcategory" },
-  { label: "All Subjects", icon: <FaBook />, href: "/allsubjects" },
-  { label: "News Requests", icon: <FaEnvelopeOpenText />, href: "/newsrequest" },
-  { label: "Add E-Paper", icon: <FaRegClock />, href: "/addepaper" },
-  { label: "Notification", icon: <FaRegClock />, href: "/latestnews" },
+  { label: "पदाधिकारी व्यवस्थापन", icon: <FaNewspaper />, href: "/addnews" },
+  { label: "तक्रार व्यवस्थापन", icon: <FaBlog />, href: "/addblogs" },
+  { label: "इव्हेंट जोडा", icon: <FaPlusSquare />, href: "/addcategory" },
 ];
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
@@ -37,11 +34,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           fixed  left-0 z-30 transform transition-transform duration-300
           ${isOpen ? "translate-x-0" : "-translate-x-full"}
           md:relative md:translate-x-0
-          bg-[#0f1e36] text-[#FFFFFF9E] min-h-screen w-52 p-5 font-normal
+          bg-orange-600 text-[#FFFFFF9E] min-h-screen w-52 p-5 font-normal
         `}
       >
-        <h1 className="text-[#E60023] text-4xl font-tiro px-2 py-4 ">शुभ प्रभात</h1>
-        <ul className="space-y-2 mt-2">
+        <div className='flex justify-center'>
+          <img src={logo} className='m-2' />
+        </div>
+        <ul className="space-y-2 mt-10">
           {menuItems.map((item, idx) => {
             const isActive = location.pathname === item.href;
 

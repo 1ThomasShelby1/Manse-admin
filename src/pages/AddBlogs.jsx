@@ -1,324 +1,219 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
-import {
-  FaRegEye,
-  FaRegBookmark,
-  FaBookmark,
-  FaHeart,
-} from "react-icons/fa";
-import { CiEdit, CiHeart } from "react-icons/ci";
-import { HiMiniTrash } from "react-icons/hi2";
-import { FiUpload } from "react-icons/fi";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
-
-import ModalReadMore from "../components/ModalReadMore";
-import {
-  useGetAllApprovedBlogsQuery,
-  useAddBlogByAdminMutation,
-  useUpdateBlogByAdminMutation,
-  useDeleteBlogByAdminMutation,
-} from "../redux/BlogApi";
-import { IoMdNotificationsOutline } from "react-icons/io";
-import { useSendNotificationMutation } from "../redux/AuthApi";
-
-
-
-const imageHandler = () => {
-  const input = document.createElement("input");
-  input.setAttribute("type", "file");
-  input.setAttribute("accept", "image/*");
-  input.click();
-  input.onchange = () => {
-    const file = input.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64Image = reader.result;
-        const quill = window.quillRef;
-        const range = quill.getEditorSelection();
-        quill.getEditor().insertEmbed(range.index, "image", base64Image);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-};
-
-
-const quillModules = {
-  toolbar: {
-    container: [
-      ["bold", "italic", "underline"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-    handlers: { image: imageHandler },
-  },
-};
-
-const quillFormats = [
-  "bold",
-  "italic",
-  "underline",
-  "list",
-  "bullet",
-  "link",
-  "image",
-];
+import React, { useState } from "react";
+import { FaUser, FaPhone, FaEnvelope, FaHome, FaMapMarkerAlt, FaInfoCircle, FaBusinessTime } from "react-icons/fa";
 
 const AddBlogs = () => {
-  const navigate = useNavigate();
-  const { data, isLoading, isFetching, isError, refetch } =
-    useGetAllApprovedBlogsQuery();
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    district: "नाशिक",
+    taluka: "",
+    village: "",
+    street: "",
+    houseNo: "",
+    info: "",
+    complaint: "",
+    department: "",
+  });
 
-  const [blogs, setBlogs] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [showModal, setShowModal] = useState(false);
-  const [modalMode, setModalMode] = useState("add");
-  const [editingBlog, setEditingBlog] = useState(null);
-  const [mainHeadline, setMainHeadline] = useState("");
-  const [subHeadline, setSubHeadline] = useState("");
-  const [description, setDescription] = useState("");
-  const [imageFile, setImageFile] = useState(null);
-
-  const [addBlog] = useAddBlogByAdminMutation();
-  const [updateBlog] = useUpdateBlogByAdminMutation();
-  const [deleteBlog] = useDeleteBlogByAdminMutation();
-  const [sendNotification] = useSendNotificationMutation();
-  const [showReadMore, setShowReadMore] = useState(false);
-  const [currentBlog, setCurrentBlog] = useState(null);
-
-  useEffect(() => {
-    if (data?.success && Array.isArray(data.data)) {
-      setBlogs([...data.data].reverse());
-    } else {
-      setBlogs([]);
-    }
-  }, [data]);
-
-  const filteredBlogs = blogs.filter((n) =>
-    n.MainHeadline?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const openAddModal = () => {
-    setModalMode("add");
-    setEditingBlog(null);
-    setMainHeadline("");
-    setSubHeadline("");
-    setDescription("");
-    setImageFile(null);
-    setShowModal(true);
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const openEditModal = (n) => {
-    setModalMode("edit");
-    setEditingBlog(n);
-    setMainHeadline(n.MainHeadline);
-    setSubHeadline(n.Subheadline);
-    setDescription(n.Description);
-    setImageFile(null);
-    setShowModal(true);
-  };
-  const urlToFile = async (url, filename) => {
-    const res = await fetch(url);
-    const blob = await res.blob();
-    return new File([blob], filename, { type: blob.type });
-  };
-
-  const handleModalSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (
-      !mainHeadline ||
-      !subHeadline ||
-      !description ||
-      (modalMode === "add" && !imageFile)
-    ) {
-      toast.error("Please fill all fields and upload image");
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append("MainHeadline", mainHeadline);
-    formData.append("Subheadline", subHeadline);
-    formData.append("Description", description);
-    if (imageFile) formData.append("image", imageFile);
-
-    try {
-      if (modalMode === "add") {
-        const response = await addBlog(formData).unwrap();
-
-        if (response?.data?._id) {
-          toast.success("Blog added successfully");
-
-          // 🔔 Send notification with blog _id
-          await handleBellClick(response.data); // response.data contains _id, MainHeadline, Subheadline, image
-        } else {
-          toast.error("Invalid response from server");
-          return;
-        }
-      } else {
-        await updateBlog({ id: editingBlog._id, formData }).unwrap();
-        toast.success("Blog updated successfully");
-      }
-
-      refetch();
-      setShowModal(false);
-    } catch (err) {
-      // console.error("Submit Error:", err);
-      toast.error("Failed operation");
-    }
-  };
-
-  const handleBellClick = async (newsItem) => {
-    try {
-      const notificationData = new FormData();
-      notificationData.append("title", newsItem.MainHeadline);
-      notificationData.append("body", newsItem.Subheadline || "Click to read more");
-
-      if (newsItem.image && !newsItem.image.match(/\.(mp4|webm|ogg)$/i)) {
-        const imageFile = await urlToFile(newsItem.image, "news.jpg");
-        notificationData.append("image", imageFile);
-      }
-      notificationData.append("newsId", newsItem._id);
-
-
-      await sendNotification(notificationData).unwrap();
-      toast.success("🔔 Notification sent!");
-    } catch (err) {
-      // console.error("Notification Error:", err);
-      toast.error("Failed to send notification");
-    }
-  };
-
-
-  const handleDelete = async (n) => {
-    if (!window.confirm("Delete this blog?")) return;
-    try {
-      await deleteBlog(n._id).unwrap();
-      toast.success("Blog deleted");
-      refetch();
-    } catch (err) {
-      // console.error(err);
-      toast.error("Failed to delete blog");
-    }
+    console.log(formData);
+    alert("तक्रार यशस्वीरीत्या नोंदवली गेली आहे ✅");
   };
 
   return (
-    <div className="font-tiro font-normal h-[calc(100vh-170px)] overflow-y-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-3">
-        <h2 className="text-lg font-normal whitespace-nowrap">
-          Total Trending Blogs ({filteredBlogs.length})
+    <div className="min-h-screen bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center p-6">
+      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-3xl border border-orange-200">
+        <h2 className="text-3xl font-bold text-orange-600 mb-6 text-center">
+          📝 तक्रार नोंदणी फॉर्म
         </h2>
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search by headline..."
-          className="border px-4 py-2 rounded text-sm w-full sm:w-72"
-        />
-        <div className="flex gap-2 sm:flex-row sm:items-center">
-          <button
-            className="bg-[#0f1e36] text-white px-4 py-1 rounded"
-            onClick={() => navigate("/blogrequest")}
-          >
-            Blog Request
-          </button>
-          <button
-            className="bg-[#0f1e36] text-white px-4 py-1 rounded"
-            onClick={openAddModal}
-          >
-            + Add Blog
-          </button>
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-[#D9D9D92E] p-4">
-        {(isLoading || isFetching) ? (
-          <p className="col-span-full text-center text-blue-600">Loading blogs...</p>
-        ) : isError ? (
-          <p className="col-span-full text-center text-red-500">Failed to load blogs.</p>
-        ) : filteredBlogs.length === 0 ? (
-          <p className="col-span-full text-center text-gray-500">No blogs available.</p>
-        ) : (
-          filteredBlogs.map((n) => (
-            <div key={n._id} className="p-4 rounded bg-white flex flex-col shadow-sm">
-              <img src={n.image} alt={n.MainHeadline} className="w-full h-40 object-cover rounded mb-2" />
-              <div className="text-xs text-gray-500 mb-1">
-                Uploaded On {new Date(n.updatedAt).toLocaleDateString()}
-              </div>
-              <h3 className="text-lg line-clamp-2 flex-grow">{n.MainHeadline}</h3>
-              <div className="flex justify-between items-center mt-2">
-                <button className="text-[#E60023] text-sm underline" onClick={() => { setCurrentBlog(n); setShowReadMore(true); }}>Read More</button>
-                <div className="flex space-x-2">
-                  <button onClick={() => openEditModal(n)}><CiEdit /></button>
-                  <button onClick={() => handleDelete(n)}><HiMiniTrash /></button>
-                </div>
-              </div>
-              <div className="flex space-x-3 text-sm text-gray-600 items-center mt-2">
-                <span className="flex items-center">
-                  <FaRegEye className="mr-1" />
-                  {n.ViewBy?.length || 0}
-                </span>
-                <span className="flex items-center">
-                  {n.LikeBy?.length > 0 ? (
-                    <FaHeart className="mr-1 text-red-600" />
-                  ) : (
-                    <CiHeart className="mr-1" />
-                  )}
-                  {n.LikeBy?.length || 0}
-                </span>
-                <span className="flex items-center">
-                  {n.savedBy?.length > 0 ? (
-                    <FaBookmark className="mr-1" />
-                  ) : (
-                    <FaRegBookmark className="mr-1" />
-                  )}
-                  {n.savedBy?.length || 0}
-                </span>
-
-                {/* 🔔 Notification Bell Icon */}
-                <button
-                  title="Send Notification"
-                  onClick={() => handleBellClick(n)}
-                  className="text-[#0f1e36] hover:text-blue-700 text-lg"
-                >
-                  <IoMdNotificationsOutline />
-                </button>
-              </div>
-
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Person Name */}
+          <div>
+            <label className="block text-gray-700 mb-1">व्यक्तीचे नाव</label>
+            <div className="flex items-center border rounded-lg px-3">
+              <FaUser className="text-orange-500" />
+              <input
+                type="text"
+                name="name"
+                placeholder="तुमचं नाव लिहा"
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+                required
+              />
             </div>
-          ))
-        )}
-      </div>
-
-      {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center z-50">
-          <div className="bg-white rounded-lg shadow-lg p-4 w-[700px] h-[500px] relative overflow-y-auto">
-            <button onClick={() => setShowModal(false)} className="absolute top-2 right-2 text-xl">&times;</button>
-            <form onSubmit={handleModalSubmit} className="space-y-4" encType="multipart/form-data">
-              <input className="w-full border px-3 py-2" placeholder="Main Headline" value={mainHeadline} onChange={(e) => setMainHeadline(e.target.value)} />
-              <input className="w-full border px-3 py-2" placeholder="Subheadline" value={subHeadline} onChange={(e) => setSubHeadline(e.target.value)} />
-              <ReactQuill ref={(el) => { window.quillRef = el; }} theme="snow" value={description} onChange={setDescription} modules={quillModules} formats={quillFormats} placeholder="Write blog description..." className="h-[200px] overflow-auto" />
-              <label className="flex flex-col items-center border p-4 cursor-pointer">
-                <FiUpload className="text-xl mb-2" />Upload Image
-                <input type="file" className="hidden" onChange={(e) => setImageFile(e.target.files[0])} />
-              </label>
-              <button className="bg-[#12294A] w-full text-white py-2">
-                {modalMode === "edit" ? "Update Blog" : "Add Blog"}
-              </button>
-            </form>
           </div>
-        </div>
-      )}
 
-      {showReadMore && currentBlog && (
-        <ModalReadMore news={currentBlog} onClose={() => setShowReadMore(false)} />
-      )}
+          {/* Phone */}
+          <div>
+            <label className="block text-gray-700 mb-1">संपर्क क्रमांक</label>
+            <div className="flex items-center border rounded-lg px-3">
+              <FaPhone className="text-orange-500" />
+              <input
+                type="tel"
+                name="phone"
+                placeholder="९८xxxxxxxx"
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Email */}
+          <div>
+            <label className="block text-gray-700 mb-1">ईमेल</label>
+            <div className="flex items-center border rounded-lg px-3">
+              <FaEnvelope className="text-orange-500" />
+              <input
+                type="email"
+                name="email"
+                placeholder="yourname@gmail.com"
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          {/* District (readonly Nashik) */}
+          <div>
+            <label className="block text-gray-700 mb-1">जिल्हा</label>
+            <input
+              type="text"
+              name="district"
+              value="नाशिक"
+              readOnly
+              className="w-full p-2 border rounded-lg bg-gray-100"
+            />
+          </div>
+
+          {/* Taluka */}
+          <div>
+            <label className="block text-gray-700 mb-1">तालुका</label>
+            <select
+              name="taluka"
+              className="w-full p-2 border rounded-lg"
+              onChange={handleChange}
+              required
+            >
+              <option value="">-- निवडा --</option>
+              <option value="निफाड">निफाड</option>
+              <option value="सिन्नर">सिन्नर</option>
+              <option value="दिंडोरी">दिंडोरी</option>
+              <option value="येवला">येवला</option>
+              <option value="इगतपुरी">इगतपुरी</option>
+              <option value="नाशिक">नाशिक</option>
+            </select>
+          </div>
+
+          {/* Village */}
+          <div>
+            <label className="block text-gray-700 mb-1">गाव</label>
+            <select
+              name="village"
+              className="w-full p-2 border rounded-lg"
+              onChange={handleChange}
+              required
+            >
+              <option value="">-- निवडा --</option>
+              <option value="गाव१">गाव १</option>
+              <option value="गाव२">गाव २</option>
+              <option value="गाव३">गाव ३</option>
+            </select>
+          </div>
+
+          {/* Street */}
+          <div>
+            <label className="block text-gray-700 mb-1">रस्ता / मोहल्ला</label>
+            <div className="flex items-center border rounded-lg px-3">
+              <FaMapMarkerAlt className="text-orange-500" />
+              <input
+                type="text"
+                name="street"
+                placeholder="उदा. गांधी रोड"
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          {/* House Number */}
+          <div>
+            <label className="block text-gray-700 mb-1">घर क्रमांक</label>
+            <div className="flex items-center border rounded-lg px-3">
+              <FaHome className="text-orange-500" />
+              <input
+                type="text"
+                name="houseNo"
+                placeholder="उदा. १२३"
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          {/* Other Info */}
+          <div className="md:col-span-2">
+            <label className="block text-gray-700 mb-1">इतर माहिती</label>
+            <div className="flex items-start border rounded-lg px-3">
+              <FaInfoCircle className="text-orange-500 mt-2" />
+              <textarea
+                name="info"
+                rows="2"
+                placeholder="इतर संबंधित माहिती लिहा..."
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+              ></textarea>
+            </div>
+          </div>
+
+          {/* Complaint */}
+          <div className="md:col-span-2">
+            <label className="block text-gray-700 mb-1">तक्रार</label>
+            <textarea
+              name="complaint"
+              rows="3"
+              placeholder="आपली तक्रार येथे लिहा..."
+              className="w-full p-2 border rounded-lg outline-none"
+              onChange={handleChange}
+              required
+            ></textarea>
+          </div>
+
+          {/* Department */}
+          <div className="md:col-span-2">
+            <label className="block text-gray-700 mb-1">विभाग</label>
+            <div className="flex items-center border rounded-lg px-3">
+              <FaBusinessTime className="text-orange-500" />
+              <input
+                type="text"
+                name="department"
+                placeholder="उदा. पाणीपुरवठा, रस्ता, स्वच्छता इ."
+                className="w-full p-2 outline-none"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          {/* Submit */}
+          <div className="md:col-span-2 text-center mt-4">
+            <button
+              type="submit"
+              className="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
+            >
+              सबमिट करा
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
 
-export default AddBlogs; 
+export default AddBlogs;
