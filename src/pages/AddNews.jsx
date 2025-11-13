@@ -2,7 +2,8 @@ import React from 'react'
 
 const AddNews = () => {
   return (
-    <div>AddNews</div>
+    <div>पदाधिकारी व्यवस्थापन
+    </div>
   )
 }
 

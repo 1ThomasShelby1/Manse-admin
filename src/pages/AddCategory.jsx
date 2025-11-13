@@ -30,8 +30,8 @@ const AddCategory = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-orange-100 flex items-center justify-center p-6">
-      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-3xl border border-orange-200">
+    <div className="flex justify-center items-center bg-gradient-to-br from-orange-50 to-orange-100 font-tiro px-4 py-6 overflow-hidden">
+      <div className=" bg-white shadow-2xl rounded-2xl p-6 w-full max-w-3xl border border-orange-200 overflow-y-auto max-h-[65vh]">
         <h2 className="text-3xl font-bold text-orange-600 mb-6 text-center">
           📅 कार्यक्रम नोंदणी फॉर्म
         </h2>

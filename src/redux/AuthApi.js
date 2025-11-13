@@ -1,56 +1,33 @@
-// redux/AuthApi.js
+// src/redux/authApi.js
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { authEndpoints } from './AuthEndpoints';
-import { categoryEndpoints } from './CategoryApi';
-import { reporterEndpoints } from './ReporterApi';
-import { headlineEndpoints } from './HeadlinesApi';
-import { notificationEndpoints } from './NotificationApi';
 
 export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://api.shubhprabhat.co.in',
+    baseUrl: 'http://localhost:5000/api/users', // 👈 backend base URL
+    prepareHeaders: (headers, { getState }) => {
+      const token = getState().auth.token;
+      if (token) headers.set('authorization', `Bearer ${token}`);
+      return headers;
+    },
   }),
-  tagTypes: ['Shop', 'Offer', 'Category', 'Headline'],
   endpoints: (builder) => ({
-    ...authEndpoints(builder),
-    ...categoryEndpoints(builder),
-    ...reporterEndpoints(builder),
-    ...headlineEndpoints(builder),
-    ...notificationEndpoints(builder), // ✅ Add here
-    updateSubCategory: builder.mutation({
-      query: ({ id, name }) => ({
-        url: `/admin/subcategories/update/subcategories/${id}`,
-        method: "PUT",
-        body: { name },
+    login: builder.mutation({
+      query: (credentials) => ({
+        url: '/login',
+        method: 'POST',
+        body: credentials,
+      }),
+    }),
+
+    updateCredentials: builder.mutation({
+      query: (data) => ({
+        url: '/update',
+        method: 'PUT',
+        body: data,
       }),
     }),
   }),
-
 });
 
-export const {
-  useSendOtpMutation,
-  useVerifyOtpMutation,
-  useAddCategoryMutation,
-  useAddSubCategoryMutation,
-  useAddNewsMutation,
-  useGetAllCategoryQuery,
-  useGetAllSubCategoryQuery,
-  useGetAllReportersQuery,
-  useApproveRejectReporterMutation,
-  useGetSubCategoriesByCategoryIdQuery,
-  useGetAllNewsQuery,
-  useGetAllMainHeadlinesQuery,
-  useCreateProductToMainHeadlinesMutation,
-  useGetAllLatestNewsProductsQuery,
-  useDeleteCategoryMutation,
-  useDeleteReportsMutation,
-  useDeleteSubCategoryMutation,
-  useDeleteAllSubjectsMutation,
-  useCreateProductToAddNewsMutation,
-  useUpdateHeadlineMutation,
-  useUpdateCategoryMutation,
-  useUpdateSubCategoryMutation,
-  useSendNotificationMutation,
-} = authApi;
+export const { useLoginMutation, useUpdateCredentialsMutation } = authApi;

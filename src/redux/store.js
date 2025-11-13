@@ -1,23 +1,15 @@
+// src/redux/store.js
 import { configureStore } from '@reduxjs/toolkit';
 import { authApi } from './AuthApi';
-import { blogApi } from './BlogApi';
-import { userApi } from './UserApi';
-import { newsApi } from './NewsApi';
-import { epdfApi } from './AddEPdfAPI'; 
+import authReducer from './authSlice';
 
 export const store = configureStore({
   reducer: {
-    [blogApi.reducerPath]: blogApi.reducer,
-    [userApi.reducerPath]: userApi.reducer,
-    [newsApi.reducerPath]: newsApi.reducer,
     [authApi.reducerPath]: authApi.reducer,
-    [epdfApi.reducerPath]: epdfApi.reducer, // <-- add epdfApi reducer
+    auth: authReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware()
-      .concat(authApi.middleware)
-      .concat(blogApi.middleware)
-      .concat(userApi.middleware)
-      .concat(newsApi.middleware)
-      .concat(epdfApi.middleware), // <-- add epdfApi middleware
+    getDefaultMiddleware().concat(authApi.middleware),
 });
+
+export default store;
