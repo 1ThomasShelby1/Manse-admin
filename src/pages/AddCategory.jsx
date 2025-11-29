@@ -1,7 +1,17 @@
 import React, { useState } from "react";
-import { FaCalendarAlt, FaMapMarkerAlt, FaImage, FaInfoCircle, FaHeading } from "react-icons/fa";
+import {
+  FaCalendarAlt,
+  FaMapMarkerAlt,
+  FaImage,
+  FaInfoCircle,
+  FaHeading,
+} from "react-icons/fa";
+
+import { useCreateEventMutation } from "../redux/EventsApi";
 
 const AddCategory = () => {
+  const [createEvent] = useCreateEventMutation();
+
   const [formData, setFormData] = useState({
     title: "",
     date: "",
@@ -23,20 +33,51 @@ const AddCategory = () => {
     setFormData({ ...formData, eventPhotos: Array.from(e.target.files) });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
-    alert("कार्यक्रम यशस्वीरीत्या नोंदवला गेला आहे ✅");
+
+    const fd = new FormData();
+
+    fd.append("title", formData.title);
+    fd.append("date", formData.date);
+    fd.append("location", formData.location);
+    fd.append("description", formData.description);
+
+    if (formData.mainPhoto) {
+      fd.append("mainPhoto", formData.mainPhoto);
+    }
+
+    formData.eventPhotos.forEach((photo) => {
+      fd.append("eventPhotos", photo);
+    });
+
+    try {
+      await createEvent(fd).unwrap();
+
+      alert("Event uploaded successfully! 🎉");
+
+      setFormData({
+        title: "",
+        date: "",
+        location: "",
+        description: "",
+        mainPhoto: null,
+        eventPhotos: [],
+      });
+    } catch (err) {
+      console.log(err);
+      alert("Failed to upload event ❌");
+    }
   };
 
   return (
-    <div className="flex justify-center items-center bg-gradient-to-br from-orange-50 to-orange-100 font-tiro px-4 py-6 overflow-hidden">
-      <div className=" bg-white shadow-2xl rounded-2xl p-6 w-full max-w-3xl border border-orange-200 overflow-y-auto max-h-[65vh]">
+    <div className="bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center p-3">
+      <div className=" bg-white shadow-2xl rounded-2xl p-3 w-full max-w-5xl border border-orange-200 overflow-y-auto max-h-[77vh]">
         <h2 className="text-3xl font-bold text-orange-600 mb-6 text-center">
           📅 कार्यक्रम नोंदणी फॉर्म
         </h2>
 
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5">
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-2">
           {/* Event Title */}
           <div>
             <label className="block text-gray-700 mb-1">
@@ -50,6 +91,7 @@ const AddCategory = () => {
                 placeholder="Enter event title"
                 className="w-full p-2 outline-none"
                 onChange={handleChange}
+                value={formData.title}
                 required
               />
             </div>
@@ -65,6 +107,7 @@ const AddCategory = () => {
                 name="date"
                 className="w-full p-2 outline-none"
                 onChange={handleChange}
+                value={formData.date}
                 required
               />
             </div>
@@ -83,6 +126,7 @@ const AddCategory = () => {
                 placeholder="Enter event location"
                 className="w-full p-2 outline-none"
                 onChange={handleChange}
+                value={formData.location}
                 required
               />
             </div>
@@ -101,6 +145,7 @@ const AddCategory = () => {
                 placeholder="Enter event details..."
                 className="w-full p-2 outline-none"
                 onChange={handleChange}
+                value={formData.description}
                 required
               ></textarea>
             </div>

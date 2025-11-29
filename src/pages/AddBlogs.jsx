@@ -1,230 +1,243 @@
 import React, { useState } from "react";
 import {
-  FaUser,
-  FaPhone,
-  FaEnvelope,
-  FaHome,
-  FaMapMarkerAlt,
-  FaInfoCircle,
-  FaBusinessTime,
-} from "react-icons/fa";
+  useGetAllComplaintsQuery,
+  useAssignComplaintMutation,
+} from "../redux/complaintsApi";
+import { useGetOfficialsQuery } from "../redux/officialsApi";
+import Complaint from "./Complaint";
 
-const AddBlogs = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    district: "नाशिक",
-    taluka: "",
-    village: "",
-    street: "",
-    houseNo: "",
-    info: "",
-    complaint: "",
-    department: "",
-  });
+const ComplaintsDashboard = ({ type }) => {
+  const [remarks, setRemarks] = useState({});
+  const { data: complaintsData, isLoading } = useGetAllComplaintsQuery();
+  const { data: officials } = useGetOfficialsQuery();
+  console.log(officials);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const [assignComplaint] = useAssignComplaintMutation();
+
+  const [assignments, setAssignments] = useState({});
+
+  // Stores instant assigned changes until reload
+  const [assignedOverrides, setAssignedOverrides] = useState({});
+
+  const tab = type;
+
+  const statusMap = {
+    new: { label: "नवीन", class: "bg-blue-500" },
+    inprogress: { label: "कार्य प्रगतीत", class: "bg-yellow-500" },
+    overdue: { label: "विलंबित", class: "bg-red-600" },
+    solved: { label: "निकाली", class: "bg-green-600" },
+    withdrawn: { label: "काढून घेतले", class: "bg-gray-500" },
+    discarded: { label: "फेटाळले", class: "bg-black" },
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(formData);
-    alert("तक्रार यशस्वीरीत्या नोंदवली गेली आहे ✅");
+
+  if (isLoading) {
+    return (
+      <div className="text-center text-lg font-semibold text-orange-600 py-10">
+        लोड होत आहे...
+      </div>
+    );
+  }
+
+  const complaints = complaintsData || [];
+
+  const filteredComplaints =
+    type === "new"
+      ? []
+      : complaints.filter((c) => {
+        if (type === "all") return true;
+        return c.status === type;
+      });
+
+  // 🔥 Helper: Convert assignedTo ID → full official object
+  const getAssignedOfficial = (assignedToId) => {
+    if (!assignedToId || !officials) return null;
+
+    // If recently assigned (local override)
+    const instant = assignedOverrides[assignedToId];
+    if (instant) return instant;
+
+    // Find from officials list loaded from DB
+    return officials.find((o) => o._id === assignedToId) || null;
+  };
+
+  const handleAssignChange = (complaintId, officialId) => {
+    setAssignments((prev) => ({
+      ...prev,
+      [complaintId]: officialId,
+    }));
+  };
+
+  const handleSendAssignment = async (complaintId) => {
+    const officialId = assignments[complaintId];
+    const remark = remarks[complaintId] || "";
+
+    if (!officialId) {
+      alert("कृपया अधिकारी निवडा");
+      return;
+    }
+    try {
+      await assignComplaint({
+        id: complaintId,
+        assignedTo: officialId,
+        remark: remark,
+      }).unwrap();
+
+      const selectedOfficial = officials.find((o) => o._id === officialId);
+
+      setAssignedOverrides((prev) => ({
+        ...prev,
+        [complaintId]: selectedOfficial,
+      }));
+
+      // Clear selects + remark
+      setAssignments((prev) => {
+        const t = { ...prev };
+        delete t[complaintId];
+        return t;
+      });
+
+      setRemarks((prev) => {
+        const t = { ...prev };
+        delete t[complaintId];
+        return t;
+      });
+
+      alert("नेमणूक यशस्वी");
+    } catch (err) {
+      console.error("Assign Error:", err);
+      alert("नेमणूक करण्यात अडचण आली");
+    }
   };
 
   return (
-    <div className=" bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center p-6">
-      <div className="bg-white shadow-2xl rounded-2xl p-8 w-full border border-orange-200 max-h-[67vh] overflow-y-auto scrollbar-thin scrollbar-thumb-orange-400 scrollbar-track-orange-100">
-        <h2 className="text-3xl font-bold text-orange-600 mb-6 text-center">
-          📝 तक्रार नोंदणी फॉर्म
-        </h2>
+    <div className="p-5">
+      {/* Tabs */}
 
-        <form
-          onSubmit={handleSubmit}
-          className="grid grid-cols-1 md:grid-cols-2 gap-5"
-        >
-          {/* Person Name */}
-          <div>
-            <label className="block text-gray-700 mb-1">व्यक्तीचे नाव</label>
-            <div className="flex items-center border rounded-lg px-3">
-              <FaUser className="text-orange-500" />
-              <input
-                type="text"
-                name="name"
-                placeholder="तुमचं नाव लिहा"
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-                required
-              />
-            </div>
-          </div>
 
-          {/* Phone */}
-          <div>
-            <label className="block text-gray-700 mb-1">संपर्क क्रमांक</label>
-            <div className="flex items-center border rounded-lg px-3">
-              <FaPhone className="text-orange-500" />
-              <input
-                type="tel"
-                name="phone"
-                placeholder="९८xxxxxxxx"
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-                required
-              />
-            </div>
-          </div>
+      {tab === "new" ? (
+        <Complaint />
+      ) : (
+        <div className="overflow-x-auto shadow-lg border rounded-xl">
+          <table className="min-w-full bg-white text-sm">
+            <thead className="bg-orange-500 text-white">
+              <tr>
+                <th className="px-4 py-3">नाव</th>
+                <th className="px-4 py-3">गाव / तालुका</th>
+                <th className="px-4 py-3">तक्रार</th>
+                <th className="px-4 py-3">संपर्क</th>
+                <th className="px-4 py-3">विभाग</th>
+                <th className="px-4 py-3">असाइन केलेले</th>
+                <th className="px-4 py-3">स्थिती</th>
+                <th className="px-4 py-3">असाइन करा</th>
+              </tr>
+            </thead>
 
-          {/* Email */}
-          <div>
-            <label className="block text-gray-700 mb-1">ईमेल</label>
-            <div className="flex items-center border rounded-lg px-3">
-              <FaEnvelope className="text-orange-500" />
-              <input
-                type="email"
-                name="email"
-                placeholder="yourname@gmail.com"
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
+            <tbody>
+              {filteredComplaints.map((c) => {
+                // ⭐ Final Correct Assigned Officer Object
+                const assigned =
+                  assignedOverrides[c._id] ||
+                  getAssignedOfficial(c.assignedTo);
 
-          {/* District */}
-          <div>
-            <label className="block text-gray-700 mb-1">जिल्हा</label>
-            <input
-              type="text"
-              name="district"
-              value="नाशिक"
-              readOnly
-              className="w-full p-2 border rounded-lg bg-gray-100"
-            />
-          </div>
+                return (
+                  <tr key={c._id} className="border-b hover:bg-orange-50">
+                    <td className="px-4 py-3 font-medium">{c.name}</td>
 
-          {/* Taluka */}
-          <div>
-            <label className="block text-gray-700 mb-1">तालुका</label>
-            <select
-              name="taluka"
-              className="w-full p-2 border rounded-lg"
-              onChange={handleChange}
-              required
-            >
-              <option value="">-- निवडा --</option>
-              <option value="निफाड">निफाड</option>
-              <option value="सिन्नर">सिन्नर</option>
-              <option value="दिंडोरी">दिंडोरी</option>
-              <option value="येवला">येवला</option>
-              <option value="इगतपुरी">इगतपुरी</option>
-              <option value="नाशिक">नाशिक</option>
-            </select>
-          </div>
+                    <td className="px-4 py-3">
+                      {c.village}, {c.taluka}
+                    </td>
 
-          {/* Village */}
-          <div>
-            <label className="block text-gray-700 mb-1">गाव</label>
-            <select
-              name="village"
-              className="w-full p-2 border rounded-lg"
-              onChange={handleChange}
-              required
-            >
-              <option value="">-- निवडा --</option>
-              <option value="गाव१">गाव १</option>
-              <option value="गाव२">गाव २</option>
-              <option value="गाव३">गाव ३</option>
-            </select>
-          </div>
+                    <td className="px-4 py-3">{c.complaint}</td>
 
-          {/* Street */}
-          <div>
-            <label className="block text-gray-700 mb-1">रस्ता / मोहल्ला</label>
-            <div className="flex items-center border rounded-lg px-3">
-              <FaMapMarkerAlt className="text-orange-500" />
-              <input
-                type="text"
-                name="street"
-                placeholder="उदा. गांधी रोड"
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
+                    <td className="px-4 py-3">{c.contact}</td>
 
-          {/* House Number */}
-          <div>
-            <label className="block text-gray-700 mb-1">घर क्रमांक</label>
-            <div className="flex items-center border rounded-lg px-3">
-              <FaHome className="text-orange-500" />
-              <input
-                type="text"
-                name="houseNo"
-                placeholder="उदा. १२३"
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
+                    <td className="px-4 py-3">{c.department}</td>
+                    <td className="px-4 py-3 font-semibold">
+                      {assigned ? (
+                        <>
+                          {assigned.name} – {assigned.position}
+                          <br />
+                          <span className="text-sm text-gray-600">
+                            गाव: {assigned.village}{assigned.districtHeadTalukas?.length > 0 ? `, तालुका/जिल्हा: ${assigned.districtHeadTalukas.join(", ")}` : ""}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-gray-500">Not Assigned</span>
+                      )}
+                    </td>
 
-          {/* Other Info */}
-          <div className="md:col-span-2">
-            <label className="block text-gray-700 mb-1">इतर माहिती</label>
-            <div className="flex items-start border rounded-lg px-3">
-              <FaInfoCircle className="text-orange-500 mt-2" />
-              <textarea
-                name="info"
-                rows="2"
-                placeholder="इतर संबंधित माहिती लिहा..."
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-              ></textarea>
-            </div>
-          </div>
 
-          {/* Complaint */}
-          <div className="md:col-span-2">
-            <label className="block text-gray-700 mb-1">तक्रार</label>
-            <textarea
-              name="complaint"
-              rows="3"
-              placeholder="आपली तक्रार येथे लिहा..."
-              className="w-full p-2 border rounded-lg outline-none"
-              onChange={handleChange}
-              required
-            ></textarea>
-          </div>
+                    {/* Status */}
+                    <td className="px-4 py-3">
+                      {statusMap[c.status] ? (
+                        <span
+                          className={`px-3 py-1 rounded-full text-white text-xs ${statusMap[c.status].class}`}
+                        >
+                          {statusMap[c.status].label}
+                        </span>
+                      ) : (
+                        <span className="px-3 py-1 rounded-full bg-gray-400 text-white text-xs">
+                          अज्ञात
+                        </span>
+                      )}
+                    </td>
 
-          {/* Department */}
-          <div className="md:col-span-2">
-            <label className="block text-gray-700 mb-1">विभाग</label>
-            <div className="flex items-center border rounded-lg px-3">
-              <FaBusinessTime className="text-orange-500" />
-              <input
-                type="text"
-                name="department"
-                placeholder="उदा. पाणीपुरवठा, रस्ता, स्वच्छता इ."
-                className="w-full p-2 outline-none"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
 
-          {/* Submit */}
-          <div className="md:col-span-2 text-center mt-4">
-            <button
-              type="submit"
-              className="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
-            >
-              सबमिट करा
-            </button>
-          </div>
-        </form>
-      </div>
+                    {/* Assigning section */}
+                    <td className="px-4 py-3">
+                      <div className="flex flex-col gap-2">
+
+                        {/* Select Officer */}
+                        <select
+                          className="border rounded-lg px-2 py-1"
+                          value={assignments[c._id] || ""}
+                          onChange={(e) =>
+                            handleAssignChange(c._id, e.target.value)
+                          }
+                        >
+                          <option value="">-- पदाधिकारी निवडा --</option>
+                          {officials?.map((off) => (
+                            <option key={off._id} value={off._id}>
+                              {off.name} - {off.position} {off.village ? `(${off.village})` : ""}
+                            </option>
+                          ))}
+                        </select>
+
+                        {/* Remark Input */}
+                        <input
+                          type="text"
+                          placeholder="Remarks / सूचना"
+                          className="border rounded-lg px-2 py-1"
+                          value={remarks[c._id] || ""}
+                          onChange={(e) =>
+                            setRemarks((prev) => ({
+                              ...prev,
+                              [c._id]: e.target.value
+                            }))
+                          }
+                        />
+
+                        {/* Assign Button */}
+                        <button
+                          className="bg-orange-500 text-white py-1 rounded-lg"
+                          onClick={() => handleSendAssignment(c._id)}
+                        >
+                          असाइन करा
+                        </button>
+                      </div>
+                    </td>
+
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 };
 
-export default AddBlogs;
+export default ComplaintsDashboard;

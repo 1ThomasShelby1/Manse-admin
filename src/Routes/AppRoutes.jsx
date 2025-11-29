@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, Navigate } from 'react-router-dom';
+
 
 // Lazy load all components
 const AdminLayout = lazy(() => import('../AdminLayout'));
@@ -22,10 +23,22 @@ const AppRoutes = () => {
             <Route index element={<Dashboard />} />
             <Route path="/reporters" element={<Reporters />} />
             <Route path="/addcategory" element={<AddCategory />} />
-            <Route path="/addnews" element={<AddNews />} />
-            <Route path="/addblogs" element={<AddBlogs />} />
+
+            {/* FIX */}
+            <Route path="/addnews" element={<Navigate to="/addnews/manage" replace />} />
+
+            <Route path="/addnews/add" element={<AddNews type="add" />} />
+            <Route path="/addnews/manage" element={<AddNews type="manage" />} />
+            <Route path="/addblogs" element={<Navigate to="/addblogs/all" replace />} />
+
+            <Route path="/addblogs/all" element={<AddBlogs type="all" />} />
+            <Route path="/addblogs/pending" element={<AddBlogs type="pending" />} />
+            <Route path="/addblogs/solved" element={<AddBlogs type="solved" />} />
+            <Route path="/addblogs/new" element={<AddBlogs type="new" />} />
+
           </Route>
         </Route>
+
       </Routes>
     </Suspense>
   );

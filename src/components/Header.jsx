@@ -9,9 +9,11 @@ const Header = ({ toggleSidebar }) => {
     "/": "डॅशबोर्ड",
     "/reporters": "अ‍ॅडमिन सेटिंग",
     "/addcategory": "इव्हेंट जोडा",
-    "/addnews": "पदाधिकारी व्यवस्थापन",
+    "/addnews/add": "पदाधिकारी जोडा",
+    "/addnews/manage": "पदाधिकारी व्यवस्थापन करा",
     "/addblogs": "तक्रार व्यवस्थापन",
   };
+
 
   const currentPath = location.pathname;
   const headline = pathToTitle[currentPath] || "Category";

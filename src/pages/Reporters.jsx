@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useUpdateCredentialsMutation } from "../redux/AuthApi.js";
 
 const Reporters = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const [updateCredentials] = useUpdateCredentialsMutation();
 
   const handleUpdate = async (e) => {
     e.preventDefault();
@@ -16,31 +19,14 @@ const Reporters = () => {
 
     try {
       setLoading(true);
-      const token = localStorage.getItem('token');
-      if (!token) {
-        toast.error('कृपया पुन्हा लॉगिन करा');
-        return;
-      }
 
-      const res = await fetch('http://localhost:5000/api/users/update', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'अपडेट करण्यात अयशस्वी');
-      }
+      const res = await updateCredentials({ email, password }).unwrap();
 
       toast.success('ईमेल आणि पासवर्ड यशस्वीरित्या अपडेट झाले!');
       setEmail('');
       setPassword('');
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error?.data?.error || 'अपडेट करण्यात अयशस्वी');
     } finally {
       setLoading(false);
     }

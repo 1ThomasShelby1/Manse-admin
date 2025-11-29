@@ -37,7 +37,7 @@ const AdminLayout = () => {
       >
         <Header toggleSidebar={toggleSidebar} />
 
-        <main className="flex-1 overflow-y-auto p- lg:p-6 xl:p-8">
+        <main className="flex-1 overflow-y-auto p-2 lg:p-3 xl:p-4">
           <div className="max-w-[1440px] mx-auto w-full">
             <Outlet />
           </div>
