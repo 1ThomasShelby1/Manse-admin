@@ -27,8 +27,8 @@ const ComplaintsDashboard = ({ type }) => {
     inprogress: { label: "कार्य प्रगतीत", class: "bg-yellow-500" },
     overdue: { label: "विलंबित", class: "bg-red-600" },
     solved: { label: "निकाली", class: "bg-green-600" },
-    withdrawn: { label: "काढून घेतले", class: "bg-gray-500" },
-    discarded: { label: "फेटाळले", class: "bg-black" },
+    withdrawn: { label: "माघार", class: "bg-gray-500" },
+    discarded: { label: "बाद", class: "bg-black" },
   };
 
 

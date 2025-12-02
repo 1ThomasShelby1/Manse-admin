@@ -53,6 +53,12 @@ export const complaintsApi = createApi({
       invalidatesTags: ["Complaints"],
     }),
 
+    // in complaintsApi
+    getAssignedComplaints: builder.query({
+      query: (officialId) => `assigned/${officialId}`,
+      providesTags: ["Complaints"],
+    }),
+
   }),
 });
 
@@ -63,4 +69,5 @@ export const {
   useGetSolvedComplaintsQuery,
   useAssignComplaintMutation,
   useUpdateComplaintStatusMutation,
+  useGetAssignedComplaintsQuery,
 } = complaintsApi;
